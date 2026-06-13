@@ -45,7 +45,7 @@ export function SkillsGraph({ categories }: SkillsGraphProps): React.ReactElemen
   const activeCategory = categories.find((category) => category.id === activeCategoryId) ?? null;
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-xl">
+    <div className="relative mx-auto aspect-square w-full max-w-[min(100%,22rem)] sm:max-w-md lg:max-w-xl">
       {/* Orbit ring */}
       <div
         aria-hidden="true"
@@ -53,8 +53,8 @@ export function SkillsGraph({ categories }: SkillsGraphProps): React.ReactElemen
       />
 
       {/* Central hub */}
-      <div className="glass-panel absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-2xl px-5 py-4 text-center">
-        <p className="font-display text-sm font-bold text-text-primary md:text-base">
+      <div className="glass-panel absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-2xl px-3 py-3 text-center sm:px-5 sm:py-4">
+        <p className="font-display text-xs font-bold text-text-primary sm:text-sm md:text-base">
           My Technology
           <br />
           Ecosystem
@@ -81,7 +81,7 @@ export function SkillsGraph({ categories }: SkillsGraphProps): React.ReactElemen
               style={{ left: position.left, top: position.top }}
               animate={prefersReducedMotion ? undefined : { rotate: -360 }}
               transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
-              className="glass-panel absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-text-primary transition-shadow hover:shadow-[0_0_24px_rgba(59,130,246,0.35)] md:text-sm"
+              className="glass-panel absolute max-w-24 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl px-2 py-1.5 text-center text-[0.65rem] font-semibold leading-tight text-text-primary transition-shadow hover:shadow-[0_0_24px_rgba(59,130,246,0.35)] sm:max-w-none sm:px-3 sm:py-2 sm:text-xs md:text-sm"
               aria-expanded={activeCategoryId === category.id}
             >
               <span style={{ color }}>●</span> {category.label}

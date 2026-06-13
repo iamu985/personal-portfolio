@@ -6,7 +6,7 @@
  * - Present the career story, mission, philosophy, and core values in an editorial layout.
  */
 import { ABOUT } from '../../../config/site';
-import type { Tables } from '../../infrastructure/supabase/database.types';
+import type { Tables } from '../../../infrastructure/supabase/database.types';
 
 interface Props {
   profile: Tables<'profiles'> | null;
@@ -15,23 +15,23 @@ interface Props {
 const { profile } = Astro.props;
 ---
 
-<section id="about" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-24">
-  <h2 class="text-4xl md:text-5xl">About</h2>
+<section id="about" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+  <h2 class="text-3xl sm:text-4xl md:text-5xl">About</h2>
   {profile && (
-    <p class="mt-4 text-xl text-accent-cyan">{profile.professional_title}</p>
+    <p class="mt-4 text-lg text-accent-cyan sm:text-xl">{profile.professional_title}</p>
   )}
-  <div class="mt-8 flex flex-col gap-5 text-lg leading-relaxed">
+  <div class="mt-8 flex flex-col gap-5 text-base leading-relaxed sm:text-lg">
     {ABOUT.careerStory.map((paragraph) => <p>{paragraph}</p>)}
   </div>
 
-  <blockquote class="glass-panel mt-10 rounded-2xl p-6">
-    <p class="accent-gradient-text font-display text-xl font-semibold">
+  <blockquote class="glass-panel mt-10 rounded-2xl p-5 sm:p-6">
+    <p class="accent-gradient-text font-display text-lg font-semibold sm:text-xl">
       {ABOUT.missionStatement}
     </p>
   </blockquote>
 
-  <h3 class="mt-12 text-2xl">Engineering Philosophy</h3>
-  <p class="mt-4 text-lg leading-relaxed">{ABOUT.engineeringPhilosophy}</p>
+  <h3 class="mt-12 text-xl sm:text-2xl">Engineering Philosophy</h3>
+  <p class="mt-4 text-base leading-relaxed sm:text-lg">{ABOUT.engineeringPhilosophy}</p>
 
   <h3 class="mt-12 text-2xl">Core Values</h3>
   <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">

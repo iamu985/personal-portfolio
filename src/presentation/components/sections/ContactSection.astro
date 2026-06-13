@@ -8,13 +8,13 @@
 import { PROFILE } from '../../../config/site';
 ---
 
-<section id="contact" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-24">
-  <h2 class="text-4xl md:text-5xl">Contact</h2>
-  <p class="mt-4 text-lg text-text-muted">
+<section id="contact" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+  <h2 class="text-3xl sm:text-4xl md:text-5xl">Contact</h2>
+  <p class="mt-4 text-base text-text-muted sm:text-lg">
     Have a project, role, or idea in mind? Send a message — I usually reply within a day.
   </p>
 
-  <form id="contact-form" method="POST" action="/api/contact" class="mt-10 flex flex-col gap-5">
+  <form id="contact-form" method="POST" action="/api/contact" class="mt-8 flex flex-col gap-5 sm:mt-10">
     <div class="grid gap-5 sm:grid-cols-2">
       <label class="flex flex-col gap-2">
         <span class="text-sm font-medium text-text-secondary">Name</span>
@@ -48,14 +48,14 @@ import { PROFILE } from '../../../config/site';
         class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-text-primary placeholder:text-text-muted focus:border-accent-blue focus:outline-none"
         placeholder="What can I help you build?"></textarea>
     </label>
-    <div class="flex flex-wrap items-center gap-4">
+    <div class="flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
       <button
         type="submit"
-        class="accent-gradient-bg rounded-xl px-8 py-3 text-sm font-semibold text-white transition-transform hover:scale-105"
+        class="accent-gradient-bg rounded-xl px-8 py-3 text-center text-sm font-semibold text-white transition-transform hover:scale-105"
       >
         Send Message
       </button>
-      <a href={`mailto:${PROFILE.email}`} class="text-sm text-text-muted hover:text-text-secondary">
+      <a href={`mailto:${PROFILE.email}`} class="text-center text-sm text-text-muted hover:text-text-secondary sm:text-left">
         or email me directly
       </a>
     </div>

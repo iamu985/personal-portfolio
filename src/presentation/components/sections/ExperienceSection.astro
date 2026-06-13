@@ -5,7 +5,7 @@
  * Responsibility:
  * - Render the professional experience timeline with scroll-reveal animations.
  */
-import type { Tables } from '../../infrastructure/supabase/database.types';
+import type { Tables } from '../../../infrastructure/supabase/database.types';
 
 interface Props {
   experience: readonly Tables<'experience'>[];
@@ -23,18 +23,18 @@ function formatPeriod(startDate: string, endDate: string | null): string {
 }
 ---
 
-<section id="experience" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-24">
-  <h2 class="text-4xl md:text-5xl">Experience</h2>
-  <ol class="relative mt-12 flex flex-col gap-10 border-l border-white/10 pl-8">
+<section id="experience" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+  <h2 class="text-3xl sm:text-4xl md:text-5xl">Experience</h2>
+  <ol class="relative mt-10 flex flex-col gap-8 border-l border-white/10 pl-6 sm:mt-12 sm:gap-10 sm:pl-8">
     {
       experience.map((entry) => (
         <li class="experience-item relative">
           <span
-            class="accent-gradient-bg absolute top-1.5 -left-[2.4rem] h-3 w-3 rounded-full shadow-[0_0_12px_rgba(59,130,246,0.6)]"
+            class="accent-gradient-bg absolute top-1.5 -left-[1.9rem] h-3 w-3 rounded-full shadow-[0_0_12px_rgba(59,130,246,0.6)] sm:-left-[2.4rem]"
             aria-hidden="true"
           />
           <p class="text-sm text-text-muted">{formatPeriod(entry.start_date, entry.end_date)}</p>
-          <h3 class="mt-1 text-xl">{entry.position}</h3>
+          <h3 class="mt-1 text-lg sm:text-xl">{entry.position}</h3>
           <p class="text-accent-cyan">{entry.company}</p>
           <ul class="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-text-muted">
             {entry.achievements.map((achievement) => (

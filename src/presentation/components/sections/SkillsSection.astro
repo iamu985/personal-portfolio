@@ -5,14 +5,16 @@
  * Responsibility:
  * - Combine the interactive skills constellation with a traditional categorized list.
  */
-import type { Tables } from '../../infrastructure/supabase/database.types';
+import type { Tables } from '../../../infrastructure/supabase/database.types';
 import { SkillsGraph } from '../../../ui/islands/skills-graph/SkillsGraph';
+import type { SkillCategoryId } from '../../../domain/entities/skill';
 
 interface Props {
   skills: readonly Tables<'skills'>[];
 }
 
 const { skills } = Astro.props;
+const categoryIds = ['backend', 'frontend', 'databases', 'cloud', 'devops', 'automation', 'ai'] as const;
 
 // Group skills by category
 const skillsByCategory = skills.reduce((acc, skill) => {
@@ -25,22 +27,22 @@ const skillsByCategory = skills.reduce((acc, skill) => {
 
 // Convert to format expected by SkillsGraph
 const skillCategories = Object.entries(skillsByCategory).map(([category, categorySkills]) => ({
-  id: category.toLowerCase().replace(/\s+/g, '-'),
+  id: (categoryIds.find((id) => id === category.toLowerCase().replace(/\s+/g, '-')) ?? 'automation') satisfies SkillCategoryId,
   label: category,
-  skills: categorySkills.map(skill => ({
+  skills: categorySkills.map((skill) => ({
     name: skill.name,
     description: skill.description,
   })),
 }));
 ---
 
-<section id="skills" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-24">
-  <h2 class="text-center text-4xl md:text-5xl">My Technology Ecosystem</h2>
+<section id="skills" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+  <h2 class="text-center text-3xl sm:text-4xl md:text-5xl">My Technology Ecosystem</h2>
 
-  <div class="mt-16 grid items-center gap-16 lg:grid-cols-2">
+  <div class="mt-10 grid items-center gap-10 sm:mt-14 lg:mt-16 lg:grid-cols-2 lg:gap-16">
     <SkillsGraph client:visible categories={skillCategories} />
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
       {
         skillCategories.map((category) => (
           <div class="glass-panel rounded-2xl p-5">

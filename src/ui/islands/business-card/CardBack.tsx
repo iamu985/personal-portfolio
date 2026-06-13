@@ -16,7 +16,7 @@ interface CardBackProps {
 function QrPlaceholder({ siteUrl }: { readonly siteUrl: string }): React.ReactElement {
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="grid h-28 w-28 grid-cols-7 gap-1 rounded-xl border border-white/10 bg-white/5 p-3">
+      <div className="grid h-24 w-24 grid-cols-7 gap-1 rounded-xl border border-white/10 bg-white/5 p-2.5 sm:h-28 sm:w-28 sm:p-3">
         {Array.from({ length: 49 }, (_, cellIndex) => (
           <span
             key={cellIndex}
@@ -26,7 +26,9 @@ function QrPlaceholder({ siteUrl }: { readonly siteUrl: string }): React.ReactEl
           />
         ))}
       </div>
-      <p className="text-xs text-text-muted">{siteUrl.replace(/^https?:\/\//, '')}</p>
+      <p className="max-w-full break-all px-2 text-center text-xs text-text-muted">
+        {siteUrl.replace(/^https?:\/\//, '')}
+      </p>
     </div>
   );
 }
@@ -49,17 +51,17 @@ function SocialIcon({ platform }: { readonly platform: string }): React.ReactEle
 
 export function CardBack({ profile, siteUrl }: CardBackProps): React.ReactElement {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-8 p-8 md:p-12">
+    <div className="flex h-full flex-col items-center justify-start gap-6 overflow-y-auto p-5 sm:justify-center sm:gap-8 sm:p-8 md:p-12">
       <div className="text-center">
-        <p className="font-display text-2xl font-bold text-text-primary md:text-3xl">
+        <p className="font-display text-2xl font-bold text-balance text-text-primary md:text-3xl">
           {profile.name}
         </p>
-        <p className="accent-gradient-text mt-1 text-sm font-semibold">{profile.title}</p>
+        <p className="accent-gradient-text mt-1 text-sm font-semibold text-balance">{profile.title}</p>
       </div>
 
       <QrPlaceholder siteUrl={siteUrl} />
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
         {profile.socialLinks.map((link) => (
           <a
             key={link.platform}
@@ -74,16 +76,16 @@ export function CardBack({ profile, siteUrl }: CardBackProps): React.ReactElemen
         ))}
       </div>
 
-      <div className="flex flex-wrap justify-center gap-4">
+      <div className="flex w-full flex-col justify-center gap-3 min-[420px]:w-auto min-[420px]:flex-row sm:gap-4">
         <a
           href={profile.resumeUrl}
-          className="rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:bg-white/10"
+          className="rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-center text-sm font-semibold text-text-primary transition-colors hover:bg-white/10"
         >
           Download Resume
         </a>
         <a
           href="/#contact"
-          className="accent-gradient-bg rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/25 transition-transform hover:scale-105"
+          className="accent-gradient-bg rounded-xl px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-violet-500/25 transition-transform hover:scale-105"
         >
           Get in Touch
         </a>
