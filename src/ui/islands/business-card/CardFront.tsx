@@ -78,7 +78,7 @@ function StatsColumn({ profile }: { readonly profile: Profile }): React.ReactEle
           </span>
           <div className="min-w-0">
             <p className="font-display text-lg font-bold text-text-primary">{stat.value}</p>
-            <p className="truncate text-xs text-text-muted">{stat.label}</p>
+            <p className="text-xs text-text-muted">{stat.label}</p>
           </div>
         </div>
       ))}
@@ -129,8 +129,8 @@ export function CardFront({
   activeNavigationId,
 }: CardFrontProps): React.ReactElement {
   return (
-    <div className="flex h-full flex-col justify-between p-6 sm:p-8 md:p-12">
-      <div className="grid flex-1 items-center gap-7 md:gap-10 lg:grid-cols-[1fr_2fr_1fr]">
+    <div className="flex h-full flex-col justify-start gap-7 overflow-y-auto p-6 sm:p-8 md:p-12 lg:justify-between lg:gap-0 lg:overflow-visible">
+      <div className="grid items-start gap-7 md:gap-10 lg:grid-cols-[1fr_2fr_1fr] lg:items-center">
         <AvatarColumn profile={profile} />
         <HeroColumn profile={profile} />
         <StatsColumn profile={profile} />

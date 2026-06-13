@@ -91,7 +91,7 @@ export function BusinessCard({
           animate={{ rotateY: isFlipped ? 180 : 0 }}
           transition={prefersReducedMotion ? { duration: 0 } : FLIP_SPRING}
           style={{ transformStyle: 'preserve-3d' }}
-          className="relative min-h-[820px] w-full sm:min-h-[760px] md:min-h-[700px] lg:aspect-2/1 lg:min-h-0"
+          className="relative h-[calc(100dvh-2rem)] min-h-[720px] w-full max-h-[980px] lg:aspect-2/1 lg:h-auto lg:min-h-0 lg:max-h-none"
         >
           {/* Front face */}
           <div
