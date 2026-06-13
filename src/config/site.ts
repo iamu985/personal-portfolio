@@ -10,25 +10,25 @@ import type { NavigationItem } from '../domain/entities/navigation';
 import type { ExperienceEntry } from '../domain/entities/experience';
 import type { SkillCategory } from '../domain/entities/skill';
 
-export const SITE_NAME = 'Frank Doe — Software Engineer';
+export const SITE_NAME = 'Frank Brano Gomez - Welcome';
 export const SITE_DESCRIPTION =
   'Software engineer building intelligent systems that automate business complexity. Projects, engineering notes, and technical writing.';
-export const SITE_URL = 'https://example.com';
+export const SITE_URL = 'https://fbranog.online';
 
 export const PROFILE: Profile = {
-  name: 'Frank Doe',
-  title: 'Software Engineer',
+  name: 'Frank Brano Gomez',
+  title: 'Software Engineer • Systems Architect • Automation Engineer',
   tagline: 'Building intelligent systems that automate business complexity.',
   status: 'available',
   statusLabel: 'Available for Work',
-  location: 'Bengaluru, India',
-  email: 'hello@example.com',
+  location: 'Kalimpong, India',
+  email: 'frankbranogomez@gmail.com',
   avatarUrl: '/images/avatar-placeholder.svg',
   resumeUrl: '/resume',
   socialLinks: [
-    { platform: 'github', label: 'GitHub', url: 'https://github.com/placeholder' },
-    { platform: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/placeholder' },
-    { platform: 'email', label: 'Email', url: 'mailto:hello@example.com' },
+    { platform: 'github', label: 'GitHub', url: 'https://github.com/iamu985' },
+    { platform: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/frank-brano-gomez' },
+    { platform: 'email', label: 'Email', url: 'mailto:frankbranogomez@gmail.com' },
   ],
   stats: [
     { label: 'Years Experience', value: '6+', icon: 'briefcase' },
@@ -57,14 +57,22 @@ export interface AboutContent {
 
 export const ABOUT: AboutContent = {
   careerStory: [
-    'I started my career automating the boring parts of business operations — spreadsheets that talked to nobody, systems that needed humans as glue. That frustration became a specialty: building integration and automation platforms that let software do the coordination.',
-    'Over six years I have designed workflow engines, orchestrated multi-agent systems, and connected dozens of SaaS tools into coherent, observable pipelines. The common thread is turning operational chaos into systems that explain themselves.',
+    'I am a Software Engineer specializing in automation, integrations, intelligent systems, and platform architecture. My work begins long before code is written. I believe the most valuable solutions come from understanding how a business operates, where inefficiencies exist, and which constraints are limiting growth.',
+    'I work closely with clients to understand their workflows, identify bottlenecks, and uncover opportunities for improvement. Once the problem is fully understood, I design and build systems that reduce manual work, improve reliability, and create scalable processes. Over the years I have built workflow automation platforms, AI-powered systems, integration solutions, plugin ecosystems, API platforms, and business-critical software that streamline operations and increase efficiency.',
   ],
+
   missionStatement:
-    'Build intelligent systems that absorb business complexity so people can focus on judgment, not coordination.',
+    'I immerse myself in your business processes, uncover hidden inefficiencies, and build systems that help your company grow.',
+
   engineeringPhilosophy:
-    'Boring technology, explicit contracts, and observability first. The best automation is the one you can debug at 3am without waking anyone else up.',
-  coreValues: ['Clarity over cleverness', 'Ownership end-to-end', 'Measure, then optimize', 'Ship small, ship often'],
+    'First understand the business. Then design the system. Then automate the work.',
+
+  coreValues: [
+    'Understand before building',
+    'Outcomes over technology trends',
+    'Systems that scale with the business',
+    'Practicality over complexity',
+  ],
 };
 
 export const EXPERIENCE: readonly ExperienceEntry[] = [
