@@ -18,7 +18,7 @@ interface CardFrontProps {
 
 function AvatarColumn({ profile }: { readonly profile: Profile }): React.ReactElement {
   return (
-    <div className="flex flex-col items-center gap-5">
+    <div className="flex flex-col items-center gap-4 md:gap-5">
       <div className="avatar-ring relative rounded-full p-[3px]">
         <img
           src={profile.avatarUrl}
@@ -40,13 +40,13 @@ function AvatarColumn({ profile }: { readonly profile: Profile }): React.ReactEl
 function HeroColumn({ profile }: { readonly profile: Profile }): React.ReactElement {
   return (
     <div className="flex flex-col items-center gap-5 text-center">
-      <h1 className="font-display text-5xl font-bold tracking-tight text-text-primary md:text-7xl">
+      <h1 className="font-display text-4xl font-bold tracking-tight text-text-primary sm:text-5xl md:text-7xl">
         {profile.name}
       </h1>
-      <p className="accent-gradient-text font-display text-xl font-semibold md:text-2xl">
+      <p className="accent-gradient-text font-display text-lg font-semibold sm:text-xl md:text-2xl">
         {profile.title}
       </p>
-      <p className="max-w-md text-lg text-text-muted">{profile.tagline}</p>
+      <p className="max-w-md text-base text-text-muted sm:text-lg">{profile.tagline}</p>
       <div className="mt-2 flex flex-wrap justify-center gap-4">
         <a
           href="/projects"
@@ -129,8 +129,8 @@ export function CardFront({
   activeNavigationId,
 }: CardFrontProps): React.ReactElement {
   return (
-    <div className="flex h-full flex-col justify-between p-8 md:p-12">
-      <div className="grid flex-1 items-center gap-10 lg:grid-cols-[1fr_2fr_1fr]">
+    <div className="flex h-full flex-col justify-between p-6 sm:p-8 md:p-12">
+      <div className="grid flex-1 items-center gap-7 md:gap-10 lg:grid-cols-[1fr_2fr_1fr]">
         <AvatarColumn profile={profile} />
         <HeroColumn profile={profile} />
         <StatsColumn profile={profile} />
