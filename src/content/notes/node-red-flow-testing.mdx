@@ -1,0 +1,25 @@
+---
+title: 'Testing Node-RED Flows in CI'
+description: 'A lightweight pattern for asserting Node-RED flow behavior with node-red-node-test-helper.'
+publishDate: 2026-04-18
+tags: ['node-red', 'testing', 'automation']
+draft: false
+---
+
+Node-RED flows are code and deserve tests. `node-red-node-test-helper` loads a flow JSON in-memory and lets you inject messages:
+
+```js
+helper.load(flow, () => {
+  const entry = helper.getNode('entry');
+  const output = helper.getNode('output');
+  output.on('input', (msg) => {
+    expect(msg.payload.status).toBe('enriched');
+    done();
+  });
+  entry.receive({ payload: { orderId: '42' } });
+});
+```
+
+Keep flows small and single-purpose — the same single-responsibility rule as functions. Big flows are as untestable as big functions.
+
+> Placeholder note — replace with real engineering notes before launch.

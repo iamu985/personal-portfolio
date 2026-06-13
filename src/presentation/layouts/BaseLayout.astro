@@ -1,0 +1,56 @@
+---
+/**
+ * Base page layout.
+ *
+ * Responsibility:
+ * - Provide the HTML shell, fonts, global styles, and SEO meta for every page.
+ */
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '../../styles/global.css';
+import { SITE_NAME, SITE_DESCRIPTION } from '../../config/site';
+import { SearchPalette } from '../../ui/islands/search/SearchPalette';
+import CloudflareAnalytics from '../components/CloudflareAnalytics.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE_NAME, description = SITE_DESCRIPTION } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL('/images/og-image.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content={Astro.generator}>
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonicalUrl}>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:image" content={ogImageUrl}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={ogImageUrl}>
+    <CloudflareAnalytics />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen">
+    <SearchPalette client:idle />
+    <slot />
+    <script>
+      import '../../ui/scripts/analytics-bindings';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+---
+/**
+ * Project deep-dive page.
+ *
+ * Responsibility:
+ * - Render a single project writeup with tech stack and external links.
+ */
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ArticleLayout from '../../presentation/layouts/ArticleLayout.astro';
+import { buildSoftwareSourceCodeSchema, buildBreadcrumbSchema } from '../../application/seo/structured-data';
+import { PROFILE, SITE_URL } from '../../config/site';
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const projectUrl = new URL(`/projects/${project.id}`, SITE_URL).href;
+const projectSchema = [
+  buildSoftwareSourceCodeSchema({
+    name: project.data.title,
+    description: project.data.description,
+    url: projectUrl,
+    authorName: PROFILE.name,
+    techStack: project.data.techStack,
+    codeRepository: project.data.githubUrl,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: SITE_URL },
+    { name: 'Projects', url: new URL('/projects', SITE_URL).href },
+    { name: project.data.title, url: projectUrl },
+  ]),
+];
+---
+
+<ArticleLayout
+  title={project.data.title}
+  description={project.data.description}
+  activeNavId="projects"
+  publishDate={project.data.publishDate}
+  tags={project.data.techStack}
+  schema={projectSchema}
+>
+  <div class="mb-8 flex flex-wrap gap-4">
+    {
+      project.data.githubUrl && (
+        <a
+          href={project.data.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-analytics-event="github_click"
+          data-analytics-label={project.data.title}
+          class="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-text-primary transition-colors hover:bg-white/10"
+        >
+          View on GitHub
+        </a>
+      )
+    }
+    {
+      project.data.demoUrl && (
+        <a
+          href={project.data.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="accent-gradient-bg rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105"
+        >
+          Live Demo
+        </a>
+      )
+    }
+  </div>
+  <Content />
+</ArticleLayout>

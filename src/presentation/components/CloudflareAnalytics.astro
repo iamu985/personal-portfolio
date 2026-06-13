@@ -1,0 +1,20 @@
+---
+/**
+ * Cloudflare Web Analytics beacon.
+ *
+ * Responsibility:
+ * - Inject the privacy-friendly Cloudflare Web Analytics script when a token
+ *   is configured via PUBLIC_CF_ANALYTICS_TOKEN. No-ops without a token.
+ */
+const token = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+---
+
+{
+  token && (
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token })}
+    />
+  )
+}

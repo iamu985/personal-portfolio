@@ -1,0 +1,133 @@
+---
+/**
+ * Resume page.
+ *
+ * Responsibility:
+ * - Render the full resume from Supabase data at build time, with PDF download.
+ */
+import BaseLayout from '../presentation/layouts/BaseLayout.astro';
+import SiteHeader from '../presentation/components/SiteHeader.astro';
+import { createPublicClient } from '../infrastructure/supabase/client';
+import { fetchResumeData } from '../infrastructure/supabase/resume-repository';
+
+const resumeData = await fetchResumeData(createPublicClient());
+const { profile, experience, education, skills, certifications, currentResumeFile } = resumeData;
+
+const skillsByCategory = new Map<string, string[]>();
+for (const skill of skills) {
+  const existing = skillsByCategory.get(skill.category) ?? [];
+  skillsByCategory.set(skill.category, [...existing, skill.name]);
+}
+
+function formatDate(value: string | null): string {
+  if (!value) return 'Present';
+  return new Date(value).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+
+const resumeDownloadUrl = currentResumeFile
+  ? `${import.meta.env.PUBLIC_SUPABASE_URL}/storage/v1/object/public/resume-files/${currentResumeFile.storage_path}`
+  : null;
+---
+
+<BaseLayout title={`Resume — ${profile?.full_name ?? 'Resume'}`} description="Professional resume.">
+  <SiteHeader />
+  <main class="mx-auto max-w-3xl px-4 py-16">
+    <header class="flex flex-wrap items-start justify-between gap-6">
+      <div>
+        <h1 class="text-4xl md:text-5xl">{profile?.full_name}</h1>
+        <p class="accent-gradient-text mt-2 font-display text-xl font-semibold">
+          {profile?.professional_title}
+        </p>
+        <p class="mt-3 text-text-muted">{profile?.location} · {profile?.email}</p>
+      </div>
+      {
+        resumeDownloadUrl && (
+          <a
+            href={resumeDownloadUrl}
+            download
+            data-analytics-event="resume_download"
+            class="accent-gradient-bg rounded-xl px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-105"
+          >
+            Download PDF
+          </a>
+        )
+      }
+    </header>
+
+    <section class="mt-14">
+      <h2 class="border-b border-white/10 pb-3 text-2xl">Experience</h2>
+      <ol class="mt-6 flex flex-col gap-8">
+        {
+          experience.map((entry) => (
+            <li>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-lg">{entry.position}</h3>
+                <p class="text-sm text-text-muted">
+                  {formatDate(entry.start_date)} — {formatDate(entry.end_date)}
+                </p>
+              </div>
+              <p class="text-accent-cyan">{entry.company}</p>
+              <ul class="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-text-muted">
+                {entry.achievements.map((achievement) => (
+                  <li>{achievement}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="mt-14">
+      <h2 class="border-b border-white/10 pb-3 text-2xl">Skills</h2>
+      <dl class="mt-6 flex flex-col gap-3">
+        {
+          [...skillsByCategory.entries()].map(([category, names]) => (
+            <div class="flex flex-wrap gap-2">
+              <dt class="w-28 shrink-0 text-sm font-semibold text-text-primary capitalize">
+                {category}
+              </dt>
+              <dd class="flex-1 text-sm text-text-muted">{names.join(' · ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="mt-14">
+      <h2 class="border-b border-white/10 pb-3 text-2xl">Certifications</h2>
+      <ul class="mt-6 flex flex-col gap-3">
+        {
+          certifications.map((certification) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="text-text-secondary">{certification.name}</span>
+              <span class="text-sm text-text-muted">
+                {certification.issuer}
+                {certification.issued_date && ` · ${formatDate(certification.issued_date)}`}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-14">
+      <h2 class="border-b border-white/10 pb-3 text-2xl">Education</h2>
+      <ul class="mt-6 flex flex-col gap-3">
+        {
+          education.map((entry) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="text-text-secondary">
+                {entry.degree}
+                {entry.field_of_study && `, ${entry.field_of_study}`}
+              </span>
+              <span class="text-sm text-text-muted">
+                {entry.institution} · {entry.start_year}–{entry.end_year ?? 'present'}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+/**
+ * Homepage.
+ *
+ * Responsibility:
+ * - Compose the full-viewport hero (background + business card) and homepage sections.
+ */
+import BaseLayout from '../presentation/layouts/BaseLayout.astro';
+import HeroBackground from '../ui/components/HeroBackground.astro';
+import AboutSection from '../presentation/components/sections/AboutSection.astro';
+import ExperienceSection from '../presentation/components/sections/ExperienceSection.astro';
+import SkillsSection from '../presentation/components/sections/SkillsSection.astro';
+import ContactSection from '../presentation/components/sections/ContactSection.astro';
+import { BusinessCard } from '../ui/islands/business-card/BusinessCard';
+import { PROFILE, CARD_NAVIGATION, SITE_URL, SITE_DESCRIPTION } from '../config/site';
+import type { Profile, SocialLink } from '../domain/entities/profile';
+import { createPublicClient } from '../infrastructure/supabase/client';
+import { fetchResumeData, type ResumeData } from '../infrastructure/supabase/resume-repository';
+import { deriveHeroStats } from '../application/resume-stats';
+import JsonLd from '../presentation/components/JsonLd.astro';
+import { buildPersonSchema } from '../application/seo/structured-data';
+
+let heroProfile: Profile = PROFILE;
+let resumeData: ResumeData | null = null;
+try {
+  resumeData = await fetchResumeData(createPublicClient());
+  if (resumeData.profile) {
+    heroProfile = {
+      ...PROFILE,
+      name: resumeData.profile.full_name,
+      title: resumeData.profile.professional_title,
+      tagline: resumeData.profile.tagline,
+      statusLabel: resumeData.profile.status_label,
+      location: resumeData.profile.location,
+      email: resumeData.profile.email,
+      avatarUrl: resumeData.profile.avatar_url ?? PROFILE.avatarUrl,
+      socialLinks: resumeData.socialLinks.map(link => ({
+        platform: link.platform.toLowerCase() as SocialLink['platform'],
+        label: link.label,
+        url: link.url,
+      })),
+      stats: deriveHeroStats(resumeData),
+    };
+  }
+} catch (error) {
+  console.warn('Falling back to placeholder profile:', error);
+}
+
+const personSchema = buildPersonSchema({
+  name: heroProfile.name,
+  jobTitle: heroProfile.title,
+  description: SITE_DESCRIPTION,
+  siteUrl: SITE_URL,
+  email: heroProfile.email,
+  sameAs: heroProfile.socialLinks
+    .filter((link) => link.platform !== 'email')
+    .map((link) => link.url),
+});
+---
+
+<BaseLayout>
+  <JsonLd slot="head" schema={personSchema} />
+  <main>
+    <section class="hero-section relative flex min-h-screen items-center justify-center px-4">
+      <HeroBackground />
+      <div class="relative z-10 w-full max-w-[min(1400px,92vw)]">
+        <BusinessCard
+          client:load
+          profile={heroProfile}
+          navigationItems={CARD_NAVIGATION}
+          activeNavigationId="about"
+          siteUrl={SITE_URL}
+        />
+      </div>
+    </section>
+
+    <AboutSection profile={resumeData?.profile} />
+    <ExperienceSection experience={resumeData?.experience ?? []} />
+    <SkillsSection skills={resumeData?.skills ?? []} />
+    <ContactSection />
+  </main>
+</BaseLayout>

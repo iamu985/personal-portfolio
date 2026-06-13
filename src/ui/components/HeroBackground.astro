@@ -1,0 +1,119 @@
+---
+/**
+ * Immersive hero background.
+ *
+ * Responsibility:
+ * - Render the deep-space gradient, radial glows, and floating particles behind the hero.
+ */
+
+interface Particle {
+  readonly left: number;
+  readonly size: number;
+  readonly duration: number;
+  readonly delay: number;
+  readonly opacity: number;
+}
+
+const PARTICLE_COUNT = 24;
+
+const particles: Particle[] = Array.from({ length: PARTICLE_COUNT }, (_, index) => ({
+  left: (index * 41) % 100,
+  size: 1 + ((index * 7) % 3),
+  duration: 18 + ((index * 13) % 22),
+  delay: -((index * 5) % 20),
+  opacity: 0.15 + ((index * 11) % 40) / 100,
+}));
+---
+
+<div class="hero-background" aria-hidden="true">
+  <div class="hero-gradient"></div>
+  <div class="hero-glow hero-glow-blue"></div>
+  <div class="hero-glow hero-glow-violet"></div>
+  <div class="hero-glow hero-glow-cyan"></div>
+  <div class="hero-particles">
+    {
+      particles.map((particle) => (
+        <span
+          class="hero-particle"
+          style={`left:${particle.left}%;width:${particle.size}px;height:${particle.size}px;animation-duration:${particle.duration}s;animation-delay:${particle.delay}s;opacity:${particle.opacity};`}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.12), transparent),
+      linear-gradient(180deg, #020617 0%, #030712 40%, #0f172a 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(120px);
+  }
+
+  .hero-glow-blue {
+    width: 40rem;
+    height: 40rem;
+    top: -10rem;
+    left: -10rem;
+    background: rgba(59, 130, 246, 0.14);
+  }
+
+  .hero-glow-violet {
+    width: 36rem;
+    height: 36rem;
+    bottom: -12rem;
+    right: -8rem;
+    background: rgba(139, 92, 246, 0.12);
+  }
+
+  .hero-glow-cyan {
+    width: 24rem;
+    height: 24rem;
+    top: 40%;
+    left: 55%;
+    background: rgba(6, 182, 212, 0.08);
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-particle {
+    position: absolute;
+    bottom: -2rem;
+    border-radius: 9999px;
+    background: #cbd5e1;
+    animation: particle-rise linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes particle-rise {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-120vh);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-particle {
+      animation: none;
+    }
+  }
+</style>

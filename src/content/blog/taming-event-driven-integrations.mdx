@@ -1,0 +1,31 @@
+---
+title: 'Taming Event-Driven Integrations'
+description: 'How to keep event-driven integrations between SaaS systems observable, ordered, and debuggable.'
+publishDate: 2026-04-02
+category: 'Integration'
+tags: ['events', 'integration', 'observability']
+draft: false
+---
+
+Event-driven integrations are easy to start and hard to operate. Here is what actually matters after the demo works.
+
+## Correlation IDs Everywhere
+
+Without a correlation ID flowing through every hop, debugging a multi-system event chain is archaeology.
+
+## Dead Letter Queues Are Product Features
+
+A DLQ nobody monitors is a black hole. Treat replayability as a user-facing feature of your integration platform.
+
+## Schema Contracts
+
+Producers and consumers drift apart. Version your event schemas and validate at the boundary:
+
+```ts
+const orderCreatedSchema = z.object({
+  orderId: z.string(),
+  amountCents: z.number().int().positive(),
+});
+```
+
+> Placeholder post — replace with a real article before launch.

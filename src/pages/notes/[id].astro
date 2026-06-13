@@ -1,0 +1,32 @@
+---
+/**
+ * Engineering note detail page.
+ *
+ * Responsibility:
+ * - Render a single short-form engineering note.
+ */
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ArticleLayout from '../../presentation/layouts/ArticleLayout.astro';
+import { calculateReadingTime } from '../../application/reading-time';
+
+export const getStaticPaths = (async () => {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}) satisfies GetStaticPaths;
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const readingTime = calculateReadingTime(note.body ?? '');
+---
+
+<ArticleLayout
+  title={note.data.title}
+  description={note.data.description}
+  activeNavId="blog"
+  publishDate={note.data.publishDate}
+  readingTimeLabel={readingTime.label}
+  tags={note.data.tags}
+>
+  <Content />
+</ArticleLayout>

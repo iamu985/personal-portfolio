@@ -1,0 +1,22 @@
+---
+/**
+ * JSON-LD structured data renderer.
+ *
+ * Responsibility:
+ * - Serialize one or more schema.org objects into a script tag for SEO.
+ */
+import type { JsonLd } from '../../application/seo/structured-data';
+
+interface Props {
+  schema: JsonLd | readonly JsonLd[];
+}
+
+const { schema } = Astro.props;
+const payload = Array.isArray(schema) ? schema : [schema];
+---
+
+{
+  payload.map((entry) => (
+    <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+  ))
+}

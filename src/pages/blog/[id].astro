@@ -1,0 +1,89 @@
+---
+/**
+ * Blog post detail page.
+ *
+ * Responsibility:
+ * - Render a single blog post with reading time, tags, and related posts.
+ */
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ArticleLayout from '../../presentation/layouts/ArticleLayout.astro';
+import { calculateReadingTime } from '../../application/reading-time';
+import { findRelatedPosts } from '../../application/related-posts';
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from '../../application/seo/structured-data';
+import { PROFILE, SITE_URL } from '../../config/site';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const readingTime = calculateReadingTime(post.body ?? '');
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const relatedPosts = findRelatedPosts(
+  { id: post.id, category: post.data.category, tags: post.data.tags },
+  allPosts.map((candidate) => ({
+    id: candidate.id,
+    category: candidate.data.category,
+    tags: candidate.data.tags,
+  })),
+).map((related) => allPosts.find((candidate) => candidate.id === related.id));
+
+const postUrl = new URL(`/blog/${post.id}`, SITE_URL).href;
+const articleSchema = [
+  buildBlogPostingSchema({
+    title: post.data.title,
+    description: post.data.description,
+    url: postUrl,
+    authorName: PROFILE.name,
+    publishDate: post.data.publishDate,
+    updatedDate: post.data.updatedDate,
+    tags: post.data.tags,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Home', url: SITE_URL },
+    { name: 'Blog', url: new URL('/blog', SITE_URL).href },
+    { name: post.data.title, url: postUrl },
+  ]),
+];
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  activeNavId="blog"
+  publishDate={post.data.publishDate}
+  readingTimeLabel={readingTime.label}
+  tags={post.data.tags}
+  schema={articleSchema}
+>
+  <Content />
+  <aside slot="footer">
+    {
+      relatedPosts.length > 0 && (
+        <section class="mt-16 border-t border-white/8 pt-10">
+          <h2 class="text-2xl">Related Posts</h2>
+          <ul class="mt-6 flex flex-col gap-4">
+            {relatedPosts.map(
+              (related) =>
+                related && (
+                  <li>
+                    <a
+                      href={`/blog/${related.id}`}
+                      class="glass-panel block rounded-xl p-4 transition-colors hover:border-white/20"
+                    >
+                      <p class="font-semibold text-text-primary">{related.data.title}</p>
+                      <p class="mt-1 text-sm text-text-muted">{related.data.description}</p>
+                    </a>
+                  </li>
+                ),
+            )}
+          </ul>
+        </section>
+      )
+    }
+  </aside>
+</ArticleLayout>

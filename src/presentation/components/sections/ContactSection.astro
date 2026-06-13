@@ -1,0 +1,87 @@
+---
+/**
+ * Contact section.
+ *
+ * Responsibility:
+ * - Provide a contact form posting to the contact API route, plus direct links.
+ */
+import { PROFILE } from '../../../config/site';
+---
+
+<section id="contact" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-24">
+  <h2 class="text-4xl md:text-5xl">Contact</h2>
+  <p class="mt-4 text-lg text-text-muted">
+    Have a project, role, or idea in mind? Send a message — I usually reply within a day.
+  </p>
+
+  <form id="contact-form" method="POST" action="/api/contact" class="mt-10 flex flex-col gap-5">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="flex flex-col gap-2">
+        <span class="text-sm font-medium text-text-secondary">Name</span>
+        <input
+          type="text"
+          name="name"
+          required
+          autocomplete="name"
+          class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-text-primary placeholder:text-text-muted focus:border-accent-blue focus:outline-none"
+          placeholder="Your name"
+        />
+      </label>
+      <label class="flex flex-col gap-2">
+        <span class="text-sm font-medium text-text-secondary">Email</span>
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-text-primary placeholder:text-text-muted focus:border-accent-blue focus:outline-none"
+          placeholder="you@example.com"
+        />
+      </label>
+    </div>
+    <label class="flex flex-col gap-2">
+      <span class="text-sm font-medium text-text-secondary">Message</span>
+      <textarea
+        name="message"
+        required
+        rows="5"
+        class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-text-primary placeholder:text-text-muted focus:border-accent-blue focus:outline-none"
+        placeholder="What can I help you build?"></textarea>
+    </label>
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        type="submit"
+        class="accent-gradient-bg rounded-xl px-8 py-3 text-sm font-semibold text-white transition-transform hover:scale-105"
+      >
+        Send Message
+      </button>
+      <a href={`mailto:${PROFILE.email}`} class="text-sm text-text-muted hover:text-text-secondary">
+        or email me directly
+      </a>
+    </div>
+    <p id="contact-status" role="status" aria-live="polite" class="text-sm text-text-muted"></p>
+  </form>
+</section>
+
+<script>
+  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+  const contactStatus = document.getElementById('contact-status');
+
+  contactForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!contactStatus) return;
+    contactStatus.textContent = 'Sending…';
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: new FormData(contactForm),
+      });
+      contactStatus.textContent = response.ok
+        ? 'Message sent. Thank you!'
+        : 'Something went wrong — please email me directly.';
+      if (response.ok) contactForm.reset();
+    } catch {
+      contactStatus.textContent = 'Network error — please email me directly.';
+    }
+  });
+</script>

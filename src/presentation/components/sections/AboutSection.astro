@@ -1,0 +1,47 @@
+---
+/**
+ * About section.
+ *
+ * Responsibility:
+ * - Present the career story, mission, philosophy, and core values in an editorial layout.
+ */
+import { ABOUT } from '../../../config/site';
+import type { Tables } from '../../infrastructure/supabase/database.types';
+
+interface Props {
+  profile: Tables<'profiles'> | null;
+}
+
+const { profile } = Astro.props;
+---
+
+<section id="about" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-24">
+  <h2 class="text-4xl md:text-5xl">About</h2>
+  {profile && (
+    <p class="mt-4 text-xl text-accent-cyan">{profile.professional_title}</p>
+  )}
+  <div class="mt-8 flex flex-col gap-5 text-lg leading-relaxed">
+    {ABOUT.careerStory.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+
+  <blockquote class="glass-panel mt-10 rounded-2xl p-6">
+    <p class="accent-gradient-text font-display text-xl font-semibold">
+      {ABOUT.missionStatement}
+    </p>
+  </blockquote>
+
+  <h3 class="mt-12 text-2xl">Engineering Philosophy</h3>
+  <p class="mt-4 text-lg leading-relaxed">{ABOUT.engineeringPhilosophy}</p>
+
+  <h3 class="mt-12 text-2xl">Core Values</h3>
+  <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    {
+      ABOUT.coreValues.map((value) => (
+        <li class="flex items-center gap-3 rounded-xl border border-white/8 bg-white/4 px-4 py-3">
+          <span class="accent-gradient-bg h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
+          <span class="text-text-secondary">{value}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

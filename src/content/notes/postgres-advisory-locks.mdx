@@ -1,0 +1,19 @@
+---
+title: 'Postgres Advisory Locks for Job Schedulers'
+description: 'Using pg_advisory_lock to build a single-writer job scheduler without extra infrastructure.'
+publishDate: 2026-05-28
+tags: ['postgres', 'scheduling']
+draft: false
+---
+
+Needed a cron-style scheduler across three app replicas without adding Redis. Postgres advisory locks solved it in ten lines.
+
+```sql
+SELECT pg_try_advisory_lock(hashtext('scheduler:daily-report'));
+```
+
+Only one replica wins the lock; the others skip the tick. The lock auto-releases when the session ends, so a crashed worker never wedges the scheduler.
+
+Gotcha: advisory locks are session-scoped by default. With a connection pooler in transaction mode, use `pg_try_advisory_xact_lock` instead.
+
+> Placeholder note — replace with real engineering notes before launch.

@@ -1,0 +1,48 @@
+---
+/**
+ * Site header for inner pages.
+ *
+ * Responsibility:
+ * - Provide consistent navigation back to the homepage and across content sections.
+ */
+import { CARD_NAVIGATION } from '../../config/site';
+import { PROFILE } from '../../config/site';
+
+interface Props {
+  activeId?: string;
+}
+
+const { activeId } = Astro.props;
+---
+
+<header class="sticky top-0 z-40 border-b border-white/8 bg-space-950/80 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <a href="/" class="font-display text-lg font-bold text-text-primary">
+      {PROFILE.name}
+    </a>
+    <nav aria-label="Site navigation" class="flex flex-wrap items-center gap-1">
+      {
+        CARD_NAVIGATION.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.id === activeId ? 'page' : undefined}
+            class:list={[
+              'relative rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+              item.id === activeId
+                ? 'text-text-primary'
+                : 'text-text-muted hover:text-text-secondary',
+            ]}
+          >
+            {item.label}
+            {item.id === activeId && (
+              <span
+                aria-hidden="true"
+                class="accent-gradient-bg absolute inset-x-3 -bottom-px h-0.5 rounded-full"
+              />
+            )}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

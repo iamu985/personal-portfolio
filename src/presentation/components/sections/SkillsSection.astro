@@ -1,0 +1,61 @@
+---
+/**
+ * Skills section.
+ *
+ * Responsibility:
+ * - Combine the interactive skills constellation with a traditional categorized list.
+ */
+import type { Tables } from '../../infrastructure/supabase/database.types';
+import { SkillsGraph } from '../../../ui/islands/skills-graph/SkillsGraph';
+
+interface Props {
+  skills: readonly Tables<'skills'>[];
+}
+
+const { skills } = Astro.props;
+
+// Group skills by category
+const skillsByCategory = skills.reduce((acc, skill) => {
+  if (!acc[skill.category]) {
+    acc[skill.category] = [];
+  }
+  acc[skill.category].push(skill);
+  return acc;
+}, {} as Record<string, Tables<'skills'>[]>);
+
+// Convert to format expected by SkillsGraph
+const skillCategories = Object.entries(skillsByCategory).map(([category, categorySkills]) => ({
+  id: category.toLowerCase().replace(/\s+/g, '-'),
+  label: category,
+  skills: categorySkills.map(skill => ({
+    name: skill.name,
+    description: skill.description,
+  })),
+}));
+---
+
+<section id="skills" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-24">
+  <h2 class="text-center text-4xl md:text-5xl">My Technology Ecosystem</h2>
+
+  <div class="mt-16 grid items-center gap-16 lg:grid-cols-2">
+    <SkillsGraph client:visible categories={skillCategories} />
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {
+        skillCategories.map((category) => (
+          <div class="glass-panel rounded-2xl p-5">
+            <h3 class="text-lg">{category.label}</h3>
+            <ul class="mt-3 flex flex-col gap-2">
+              {category.skills.map((skill) => (
+                <li class="text-sm">
+                  <span class="font-medium text-text-secondary">{skill.name}</span>
+                  <span class="block text-xs text-text-muted">{skill.description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

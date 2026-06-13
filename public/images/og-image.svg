@@ -1,0 +1,27 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#070A14"/>
+      <stop offset="1" stop-color="#0D1326"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="250" x2="720" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B8CFF"/>
+      <stop offset="0.5" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 120) rotate(120) scale(420)">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="120" cy="120" r="6" fill="#5B8CFF" fill-opacity="0.7"/>
+  <circle cx="1080" cy="510" r="6" fill="#22D3EE" fill-opacity="0.7"/>
+  <text x="120" y="180" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="28" letter-spacing="6" fill="#8A93A6">SOFTWARE ENGINEER</text>
+  <text x="118" y="310" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="92" font-weight="700" fill="url(#accent)">Frank Doe</text>
+  <text x="120" y="392" font-family="'Inter', sans-serif" font-size="34" fill="#C7CDDA">Building intelligent systems that automate</text>
+  <text x="120" y="440" font-family="'Inter', sans-serif" font-size="34" fill="#C7CDDA">business complexity.</text>
+  <rect x="120" y="510" width="220" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="120" y="560" font-family="'Inter', sans-serif" font-size="24" fill="#8A93A6">Projects · Engineering Notes · Technical Writing</text>
+</svg>
